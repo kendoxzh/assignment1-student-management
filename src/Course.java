@@ -50,9 +50,9 @@ public class Course {
     public double courseAverageGPA(){
         double sum = 0.0;
         int count = 0;
-        for (int i=0; i< students.length; i++){
+        for (int i = 0; i< students.length; i++){
             if(students[i] != null){
-                sum+=students[i].getGpa();
+                sum+= students[i].getGpa();
                 count++;
             }
         }
@@ -65,7 +65,7 @@ public class Course {
 
     public Student highestCreditStudent(){
         Student top = null;
-        for (int i =0; i< students.length; i++){
+        for (int i = 0; i< students.length; i++){
             if(students[i] != null){
                 if (top == null || students[i].getCredits() > top.getCredits()){
                     top = students[i];
