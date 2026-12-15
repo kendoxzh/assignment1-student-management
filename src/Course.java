@@ -1,15 +1,15 @@
 public class Course {
     private String courseName;
     private String instructor;
-    private Student[] students;
+    private Student[] student;
 
     public Course(String courseName, String instructor, int capacity) {
         this.courseName = courseName;
         this.instructor = instructor;
         if (capacity > 0) {
-            this.students = new Student[capacity];
+            this.student = new Student[capacity];
         } else {
-            this.students = new Student[1];
+            this.student = new Student[1];
         }
     }
 
@@ -32,7 +32,7 @@ public class Course {
     }
 
     public Student[] getStudents(){
-        return students;
+        return student;
     }
 
     public void addStudent(Student s, int index){
@@ -40,19 +40,19 @@ public class Course {
             System.out.println("Error: You can't add a null student.");
             return;
         }
-        if (index<0|| index >= students.length){
-            System.out.println("Error: Index " + " is put of bounds for course " + courseName + "." );
+        if (index<0|| index >= student.length){
+            System.out.println("Error: Index " + index  + " is put of bounds for course " + courseName + "." );
             return;
         }
-        students[index] = s;
+        student[index] = s;
     }
 
     public double courseAverageGPA(){
         double sum = 0.0;
         int count = 0;
-        for (int i = 0; i< students.length; i++){
-            if(students[i] != null){
-                sum+= students[i].getGpa();
+        for (int i=0; i< student.length; i++){
+            if(student[i] != null){
+                sum+=student[i].getGpa();
                 count++;
             }
         }
@@ -65,10 +65,10 @@ public class Course {
 
     public Student highestCreditStudent(){
         Student top = null;
-        for (int i = 0; i< students.length; i++){
-            if(students[i] != null){
-                if (top == null || students[i].getCredits() > top.getCredits()){
-                    top = students[i];
+        for (int i =0; i< student.length; i++){
+            if(student[i] != null){
+                if (top == null || student[i].getCredits() > top.getCredits()){
+                    top = student[i];
                 }
             }
         }
@@ -78,12 +78,12 @@ public class Course {
     @Override
     public String toString(){
         int enrolled = 0;
-        for (Student s : students){
+        for (Student s : student){
             if (s != null){
                 enrolled++;
             }
         }
-        return "Course{courseName='" + courseName + "', instructor='" + instructor + "', enrolled=" + enrolled + "/" + students.length + "}";
+        return "Course{courseName='" + courseName + "', instructor='" + instructor + "', enrolled=" + enrolled + "/" + student.length + "}";
     }
     }
 

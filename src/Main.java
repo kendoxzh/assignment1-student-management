@@ -8,7 +8,7 @@ public class Main {
         s2.setGpa(3.85);
         s2.addCredits(24);
 
-        Student s3 = new Student("Alina Gorbunova","S003",  "Software Engineering");
+        Student s3 = new Student("Alina Gorbunova","S003",  "Designer Architect");
         s3.setGpa(3.40);
         s3.addCredits(18);
 
@@ -40,13 +40,35 @@ public class Main {
             System.out.println("Highest Credit Student: " + oopCourse.highestCreditStudent());
 
             System.out.println("---Student Array Analytics---");
-            System.out.println("Top GPA Student: " + findTopStudentByGpa(students));
-            System.out.println("Honors Student Count: " + countHonorsStudents(students));
+            System.out.println("Top GPA Student: " + getTopStudent(students));
+            System.out.println("Honors Student Count: " + countHonors(students));
+            System.out.println("Total Credits: " + totalCredits(students));
             System.out.println("Find ID S002: " + findStudentByID(students, "S002"));
             System.out.println("Find ID S999: " + findStudentByID(students, "S999"));
-        }
+            System.out.println("---Error handling---");
+            oopCourse.addStudent(students [0], 10);
+            students[0].updateGPA(5.0);
+            students[0].addCredits(-10);
+            System.out.println("After invalid unput: " + students[0]);
 
-        public static Student findTopStudentByGpa(Student[] arr){
+            }
+
+
+    public static int totalCredits(Student[] arr) {
+        int total = 0;
+        if (arr==null){
+            return 0;
+        }
+        for (Student s:arr){
+            if (s!= null){
+                total += s.getCredits();
+            }
+        }
+        return total;
+
+    }
+
+        public static Student getTopStudent(Student[] arr){
             if (arr == null || arr.length == 0){
                 return null;
             }
@@ -61,7 +83,7 @@ public class Main {
             return best;
     }
 
-    public static int countHonorsStudents(Student[] arr){
+    public static int countHonors(Student[] arr){
         if (arr==null || arr.length == 0){
             return 0;
         }
@@ -85,4 +107,9 @@ public class Main {
         }
         return null;
     }
+
+
+
+
+
 }
