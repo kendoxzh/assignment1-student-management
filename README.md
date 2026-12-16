@@ -1,86 +1,224 @@
 # Student Management System
 
-Assignment 1 for the Object-Oriented Programming (Java) course.
+**Assignment 1 — Object-Oriented Programming (Java)**
 
 ## A. Project Overview
 
-This project is a small student management system written in Java.
-It stores information about students, puts them into a course and calculates
-results: the average GPA, the student with the most credits, the top student
-by GPA, the number of honors students and the total credits.
-The program also checks the data and shows an error when it is invalid.
+The Student Management System is a Java console application developed as part of the Object-Oriented Programming course.
 
-Topics used in the project:
-- classes and objects (Student, Course)
-- constructors (Student starts with GPA = 0.0 and credits = 0)
-- encapsulation (private fields, getters and setters with validation)
-- arrays of objects (Student[] in Main and in Course)
-- loops and conditions (for loops over arrays, if checks for invalid data)
-- composition (Course contains an array of Student objects)
-- static methods (getTopStudent, countHonors, totalCredits)
+The purpose of this project is to organize and manage student information in a structured and convenient way, making student data easy to access and process.
 
-## B. Class Descriptions
+The application works with five predefined student records and allows the program to display their personal and academic information, including student ID, full name, major, GPA, and earned credits.
 
-### Student
-Describes one student.
+The system also provides functionality for managing students within a course and performing academic calculations.
 
-- Fields: name, id, major (String), gpa (double), credits (int). All fields are private.
-- Constructor: takes name, id and major. GPA starts at 0.0 and credits at 0.
-- Getters and setters: give access to the private fields. Setters check the data:
-  name, id and major can't be empty, credits can't be negative.
-- addCredits(int c): adds credits, only positive numbers are allowed.
-- updateGPA(double newGPA): sets a new GPA if it is between 0.0 and 4.0.
-- isHonors(): returns true if GPA is 3.5 or higher.
-- toString(): returns all information about the student as text.
+**Main Features:**
+- Display information about five students.
+- Update student GPA and earned credits.
+- Check whether a student qualifies for honors.
+- Organize existing students into a course.
+- Calculate the average GPA of a course.
+- Find the student with the highest number of credits.
+- Identify the student with the highest GPA.
+- Count honors students.
+- Calculate the total credits earned.
+- Search for a student using their ID.
+- Handle invalid data and array indexes.
 
-### Course
-Describes a course with a fixed number of places for students.
+## B. Learning Objectives
 
-- Fields: courseName, instructor (String) and students (Student[] array).
-- Constructor: takes the course name, instructor and capacity, and creates an empty array of students.
-- addStudent(Student s, int index): puts a student into the array. Shows an error
-  if the student is null or the index is out of bounds.
-- courseAverageGPA(): returns the average GPA of enrolled students. Empty places
-  are skipped, and an empty course returns 0.0.
-- highestCreditStudent(): returns the student with the most credits.
-- toString(): returns the course name, instructor and number of enrolled students.
+This project demonstrates the practical application of fundamental Java and OOP concepts:
 
-Composition: Course contains Student objects inside its array. A course is made of
-students, and it uses their methods (getGpa, getCredits) to calculate results.
+- Classes and Objects
+- Constructors and Methods
+- Encapsulation and Data Hiding
+- Getters and Setters
+- Private and Public Access Modifiers
+- Arrays of Objects
+- Composition between Classes
+- Loops and Conditional Statements
+- Static Methods
+- Basic Input Validation and Error Handling
 
-### Main
-Runs the program:
-1. Creates an array of 5 students and changes their GPA and credits.
-2. Prints all students.
-3. Creates a course, adds the students and prints the course results.
-4. Runs the static methods:
-   - getTopStudent(Student[] arr): finds the student with the highest GPA
-   - countHonors(Student[] arr): counts students with GPA 3.5 or higher
-   - totalCredits(Student[] arr): returns the sum of all credits
-5. Shows error handling with invalid data.
+## C. Class Descriptions
 
-## C. How to Compile and Run
+### 1. Student Class
 
-From the terminal:
+The Student class represents an individual student and stores their personal and academic information.
+
+**Private Fields:**
+
+| Field | Type | Description |
+|---|---|---|
+| name | String | Student's full name |
+| id | String | Unique student ID |
+| major | String | Student's academic program |
+| gpa | double | Current Grade Point Average |
+| credits | int | Total earned credits |
+
+**Constructor:**
+
+The constructor accepts three parameters: name, ID, and major. GPA is initialized to `0.0`, while credits are initialized to `0`.
+
+**Main Methods:**
+
+| Method | Description |
+|---|---|
+| getName(), getId(), getMajor() | Return student information |
+| Getters and Setters | Provide controlled access to private fields |
+| addCredits(int c) | Adds credits if the provided value is positive |
+| updateGPA(double newGPA) | Updates GPA if it is within the valid range of 0.0–4.0 |
+| isHonors() | Returns true if GPA is 3.5 or higher |
+| toString() | Returns a textual representation of student information |
+
+### 2. Course Class
+
+The Course class represents an academic course and manages an array of Student objects.
+
+**Private Fields:**
+
+| Field | Type | Description |
+|---|---|---|
+| courseName | String | Name of the course |
+| instructor | String | Name of the instructor |
+| student | Student[] | Array of students enrolled in the course |
+
+**Constructor:**
+
+The constructor accepts the course name, instructor name, and array capacity. It initializes an array for storing Student objects.
+
+**Main Methods:**
+
+| Method | Description |
+|---|---|
+| addStudent(Student s, int index) | Adds a student at a specified array index |
+| courseAverageGPA() | Calculates the average GPA of enrolled students |
+| highestCreditStudent() | Finds the student with the highest number of credits |
+| toString() | Returns a summary of course information |
+| getStudents() | Returns the array of students |
+
+**Relationship Between Student and Course:**
+
+The Course class contains an array of Student objects. This demonstrates the composition relationship covered in the assignment.
+
+Students are created separately in the Main class and then added to the Course object.
+
+### 3. Main Class
+
+The Main class is the entry point of the application. It demonstrates how the Student and Course classes interact.
+
+The program performs the following operations:
+
+1. Creates five Student objects with predefined information.
+2. Updates their GPA values and earned credits.
+3. Stores all students in a Student array.
+4. Displays student information using the `toString()` method.
+5. Creates an Object-Oriented Programming course.
+6. Adds all five students to the course.
+7. Displays the course summary and calculates its average GPA.
+8. Finds the student with the highest number of credits.
+9. Performs additional student array analysis.
+
+**Static Methods for Student Array Processing:**
+
+| Method | Description |
+|---|---|
+| getTopStudent(Student[] arr) | Returns the student with the highest GPA |
+| countHonors(Student[] arr) | Counts students with a GPA of 3.5 or higher |
+| totalCredits(Student[] arr) | Calculates the total credits earned by all students |
+| findStudentByID(Student[] arr, String targetId) | Searches for a student using their ID |
+
+The program also demonstrates basic error handling by testing invalid GPA values, negative credits, and an invalid course array index.
+
+## D. Object-Oriented Programming Concepts
+
+Several OOP principles were applied throughout the project.
+
+**1. Encapsulation**
+
+All fields in the Student and Course classes are declared as private. Getters and setters provide controlled access to these fields and help protect the internal data of objects.
+
+**2. Composition**
+
+The Course class contains an array of Student objects. This allows the course to manage multiple students and perform calculations using their academic information.
+
+**3. Abstraction**
+
+The program separates implementation details into individual classes and methods. For example, the Main class can calculate student statistics by calling methods such as `countHonors()` and `totalCredits()` without repeating their internal logic.
+
+## E. How to Compile and Run
+
+**Prerequisites:**
+- Java Development Kit (JDK) installed.
+- A Java-compatible IDE or terminal.
+
+**Using the Terminal:**
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/kendoxzh/assignment1-student-management.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd assignment1-student-management
+```
+
+3. Navigate to the source directory:
+
+```bash
 cd src
+```
+
+4. Compile the Java files:
+
+```bash
 javac *.java
+```
+
+5. Run the application:
+
+```bash
 java Main
+```
 
-Or in IntelliJ IDEA: open the project and run Main.java.
+**Using IntelliJ IDEA:**
 
-## D. Screenshots
+1. Open the project in IntelliJ IDEA.
+2. Navigate to the `src` directory.
+3. Open `Main.java`.
+4. Run the `main()` method.
 
-![Program output](docs/screenshots/output.png)
+## F. Project Structure
 
+```text
+assignment1-student-management/
+│
+├── src/
+│   ├── Student.java
+│   ├── Course.java
+│   └── Main.java
+│
+├── docs/
+│   └── screenshots/
+│
+├── .gitignore
+└── README.md
+```
 
-## E. Reflection
+## G. Screenshots
 
-This assignment taught me stress resistance and patience. I learned that you
-should never give up, even when something doesn't work the first time, and that
-it is important to check your work several times before submitting it.
+The following screenshots demonstrate the functionality of the application.
 
-The hardest part for me was to build a clear and logical structure for the program
-and to plan my time well, because the task had many parts and I needed to manage
-them step by step. I also understood why fields should be private: it is about
-safety, so other parts of the program can't change the original data directly.
-All changes go through methods that check the values first.
+![Student Information](docs/screenshots/output.png)
+
+## H. Reflection
+
+Working on this assignment helped me better understand how Object-Oriented Programming can be used to organize and structure a Java application.
+
+I decided to separate the program into different classes so that each class would have its own responsibility. This made the code easier to read, understand, and modify. One of the main challenges I faced was creating methods and understanding how different classes interact with each other.
+
+Through this assignment, I learned how to separate data and functionality using classes and objects. I also gained practical experience with encapsulation, constructors, getters and setters, and arrays of objects. This project helped me understand how OOP principles make programs more organized and maintainable.
+
