@@ -6,9 +6,9 @@ public class Student {
     private int credits;
 
     public Student(String name, String id, String major) {
-        this.name = name;
-        this.id = id;
-        this.major = major;
+        setName(name);
+        setId(id);
+        setMajor(major);
         this.gpa = 0.0;
         this.credits = 0;
     }
